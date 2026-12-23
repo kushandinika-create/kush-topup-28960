@@ -3,65 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KUSH FF - Sri Lanka's #1 Gaming Platform</title>
+<title>KUSH FF - Level Up Your Game</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0800;color:#fff;padding-bottom:30px}
-.header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#120e00;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:900;color:#ffcc00}
-.logo span{color:#fff}
-.icons{font-size:20px}
-.hero{text-align:center;padding:18px 14px}
-.pill{display:inline-block;background:#2a2000;color:#ffcc00;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold;border:1px solid #ffcc00}
-.hero h1{font-size:36px;margin:12px 0 6px}
-.hero h1 span{color:#ffcc00}
-.hero p{color:#ccc;font-size:14px;line-height:1.5}
-.banner{margin:14px;background:linear-gradient(90deg,#ff2d55,#ffcc00,#00e5ff);border-radius:14px;padding:22px 14px;text-align:center}
-.banner h2{font-size:28px;color:#fff;text-shadow:0 2px 8px #000}
-.banner p{font-size:12px;margin-top:8px;background:#00000090;display:inline-block;padding:5px 10px;border-radius:20px}
-.box{margin:14px;background:#151100;border:1px solid #3a2d00;border-radius:16px;padding:16px}
-.box h3{text-align:center;color:#ffcc00;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ffcc00,#ff7a00);color:#000;font-weight:900;padding:14px;border-radius:10px;font-size:14px}
-.btn.full{grid-column:span 2}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}
-.stat{background:#151100;border:1px solid #333;padding:16px;border-radius:14px;text-align:center}
-.stat b{font-size:22px;display:block}
-.stat span{color:#aaa;font-size:12px}
-.stat2{margin:0 14px;background:#151100;border-radius:14px;padding:16px;text-align:center}
-.stat2 b{font-size:22px;display:block}
-.stat2 span{color:#aaa;font-size:12px}
-.cards{margin:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;text-align:center}
-.card b{font-size:20px;color:#00e5ff}
-.card .price{color:#ffcc00;font-weight:900;font-size:20px;margin:8px 0}
-.order{display:block;background:#25D366;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold}
-.foot{text-align:center;color:#aaa;font-size:12px;line-height:1.7;margin-top:16px}
-.wa{position:fixed;bottom:18px;right:14px;background:#ffcc00;color:#000;padding:10px 16px;border-radius:25px;font-weight:900;text-decoration:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(270deg,#080014,#2b0055,#0e7490,#080014);background-size:400% 400%;animation:bgMove 12s ease infinite;color:#fff;padding-bottom:40px;position:relative}
+@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.bubbles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;border-radius:50%;animation:floatUp linear infinite}
+@keyframes floatUp{0%{top:100%;transform:translateY(0)}100%{top:-10%;transform:translateY(-20px)}}
+.content{position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#12002bcc}
+.logo{font-size:24px;font-weight:900}
+.logo i{color:#a855f7;font-style:normal}
+.logo b{color:#22d3ee}
+.pill2{background:#22d3ee;color:#000;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:800}
+.hero{padding:22px 16px;background:linear-gradient(135deg,#4c1d95cc,#0e7490cc);border-radius:0 0 28px 28px}
+.hero small{background:#ffffff22;padding:6px 10px;border-radius:20px;font-size:11px}
+.hero h1{font-size:34px;line-height:1.1;margin:14px 0 8px}
+.hero h1 span{color:#facc15}
+.hero p{color:#e2e8f0;font-size:14px;line-height:1.5}
+.heroBtn{display:flex;gap:10px;margin-top:16px}
+.heroBtn a{flex:1;text-align:center;text-decoration:none;padding:13px;border-radius:12px;font-weight:900;font-size:14px}
+.b1{background:#facc15;color:#000}
+.b2{background:#fff;color:#000}
+.search{margin:16px;background:#1a0b2e;border:1px solid #3b2a5a;border-radius:14px;padding:12px 14px;color:#aaa;font-size:14px}
+.sec{padding:0 16px;margin-top:18px}
+.sec h3{font-size:18px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:#1a0b2e;border:1px solid #2e1a52;border-radius:18px;padding:16px;text-align:center;cursor:pointer}
+.cat div{font-size:32px}
+.cat b{font-size:15px;display:block;margin-top:8px}
+.cat span{color:#aaa;font-size:11px}
+.deal{background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:18px;padding:18px;margin:18px 16px;display:flex;justify-content:space-between;align-items:center}
+.deal b{font-size:20px}
+.deal span{font-size:12px;background:#00000040;padding:5px 8px;border-radius:20px}
+.deal a{background:#fff;color:#000;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:900;font-size:13px}
+.trust{display:flex;gap:10px;padding:0 16px}
+.trust div{flex:1;background:#12002b;border-radius:14px;padding:12px;text-align:center;font-size:12px;color:#ccc}
+.trust b{display:block;color:#fff;font-size:16px}
+.card{background:#1a0b2e;border:1px solid #2e1a52;border-radius:16px;padding:14px;text-align:center}
+.card b{font-size:18px}
+.card .pr{color:#facc15;font-weight:900;font-size:20px;margin:8px 0}
+.order{display:block;background:#22c55e;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:800}
+.back{background:#2e1a52;color:#fff;border:none;padding:10px 16px;border-radius:20px;margin:14px}
+.foot{text-align:center;color:#ccc;font-size:12px;line-height:1.7;margin-top:20px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">🔥 KUSH <span>FF</span></div><div class="icons">🔔 ⚙️ ☰</div></div>
-<div class="hero"><div class="pill">● SRI LANKA'S #1 GAMING PLATFORM</div><h1>KUSH <span>FF STORE</span></h1><p>Your Path of Free Fire Top-ups, FF Accounts & FreeFire Panels — instant delivery.</p></div>
-<div class="banner"><h2>BUY AND SELL<br>YOUR FF AC</h2><p>✅ 100% SECURED VERIFIED</p></div>
-<div class="box"><h3>▦ BROWSE OUR SERVICES</h3><div class="grid">
-<a class="btn" href="#topup">TOPUP NOW</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20to%20buy%20FF%20Account">BUY ACCOUNTS</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20to%20buy%20Panel">BUY PANEL</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20Rank%20Up">RANK UP</a>
-<a class="btn full" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20Show%20Feedbacks">VIEW FEEDBACKS</a>
+<div class="bubbles">
+<div class="bubble" style="width:18px;height:18px;background:#a855f766;left:10%;animation-duration:7s"></div>
+<div class="bubble" style="width:12px;height:12px;background:#22d3ee66;left:70%;animation-duration:9s"></div>
+<div class="bubble" style="width:24px;height:24px;background:#facc1566;left:45%;animation-duration:8s"></div>
+<div class="bubble" style="width:10px;height:10px;background:#ffffff66;left:85%;animation-duration:6s"></div>
+<div class="bubble" style="width:16px;height:16px;background:#ef444466;left:30%;animation-duration:10s"></div>
+</div>
+<div class="content">
+<div id="home">
+<div class="topbar"><div class="logo"><i>KUSH</i> <b>FF</b></div><div class="pill2">● ONLINE</div></div>
+<div class="hero"><small>⚡ TRUSTED • FAST • SRI LANKA</small><h1>Level Up<br>Your Game<br><span>With KUSH.</span></h1><p>Diamonds, UC, CP & Accounts — ඔක්කොම එක තැනක. විනාඩි 5න් Delivery!</p><div class="heroBtn"><a class="b1" href="#" onclick="showPage('games');return false">TOPUP NOW →</a><a class="b2" href="https://wa.me/94775604732">💬 CHAT</a></div></div>
+<div class="search">🔍 Search Games, Diamonds, Accounts...</div>
+<div class="sec"><h3>🔥 What Do You Need?</h3><div class="grid2">
+<div class="cat" onclick="showPage('games')"><div>💎</div><b>Game Topup</b><span>FF • PUBG • COD</span></div>
+<div class="cat" onclick="openWA('I want to buy FF Account')"><div>👤</div><b>Buy Accounts</b><span>Verified Accounts</span></div>
+<div class="cat" onclick="openWA('I want to buy Panel')"><div>🛡️</div><b>Panels</b><span>Safe & Private</span></div>
+<div class="cat" onclick="openWA('I want Rank Up Service')"><div>🏆</div><b>Rank Up</b><span>Heroic Push</span></div>
 </div></div>
-<div class="stats"><div class="stat"><b>2,223</b><span>Total Visits</span></div><div class="stat"><b>99.99</b><span>Success Rate</span></div></div>
-<div class="stat2"><b>⚡ 100+</b><span>Daily Avg. Orders</span></div>
-<div class="box" id="topup"><h3>💎 DIAMOND TOPUP</h3><div class="grid">
-<div class="card"><b>💎 100</b><div class="price">Rs 220</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20100%20Diamonds%20Rs%20220">ORDER</a></div>
-<div class="card"><b>💎 310</b><div class="price">Rs 640</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20310%20Diamonds%20Rs%20640">ORDER</a></div>
-<div class="card"><b>💎 520</b><div class="price">Rs 1060</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20520%20Diamonds%20Rs%201060">ORDER</a></div>
-<div class="card"><b>💎 1060</b><div class="price">Rs 2090</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%201060%20Diamonds%20Rs%202090">ORDER</a></div>
-<div class="card"><b>💎 2180</b><div class="price">Rs 4250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%202180%20Diamonds%20Rs%204250">ORDER</a></div>
-<div class="card"><b>💎 5600</b><div class="price">Rs 10500</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%205600%20Diamonds%20Rs%2010500">ORDER</a></div>
+<div class="deal"><div><b>TODAY OFFER</b><br><span>Extra Fast Delivery</span></div><a href="#" onclick="showPage('games');return false">CLAIM →</a></div>
+<div class="trust"><div><b>500+</b>Happy Gamers</div><div><b>5 Min</b>Avg Delivery</div><div><b>4.9 ★</b>Rating</div></div>
+<div class="foot">WHATSAPP ONLY - 0775604732<br>Made for Sri Lankan Gamers 🇱🇰<br>© KUSH FF</div>
+</div>
+<div id="games" class="hidden">
+<button class="back" onclick="showPage('home')">← Home</button>
+<div class="sec"><h3>🎮 Choose Your Game</h3><div class="grid2">
+<div class="cat" onclick="showPage('ff')"><div>🔥</div><b>Free Fire</b><span>Diamonds</span></div>
+<div class="cat" onclick="showPage('pubg')"><div>🪖</div><b>PUBG Mobile</b><span>UC</span></div>
+<div class="cat" onclick="showPage('cod')"><div>🎯</div><b>COD Mobile</b><span>CP</span></div>
+<div class="cat" onclick="showPage('other')"><div>✨</div><b>Other Games</b><span>MLBB • Genshin</span></div>
 </div></div>
-<div class="foot">CUSTOMER SUPPORT<br><b style="color:#fff">WHATSAPP ONLY - 0775604732</b><br>✅ Safe & Trusted • Fast Delivery • 100% Secured<br>The most trusted and lightning-fast gaming store in SL</div>
-<a class="wa" href="https://wa.me/94775604732">🤖 AI HELP</a>
+</div>
+<div id="ff" class="hidden">
+<button class="back" onclick="showPage('games')">← Games</button>
+<div class="sec"><h3>💎 Free Fire Diamonds</h3><div class="grid2">
+<div class="card"><b>💎 100</b><div class="pr">Rs 220</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20FF%20100%20Diamonds%20Rs%20220">ORDER</a></div>
+<div class="card"><b>💎 310</b><div class="pr">Rs 640</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20FF%20310%20Diamonds%20Rs%20640">ORDER</a></div>
+<div class="card"><b>💎 520</b><div class="pr">Rs 1060</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20FF%20520%20Diamonds%20Rs%201060">ORDER</a></div>
+<div class="card"><b>💎 1060 ⭐</b><div class="pr">Rs 2090</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20FF%201060%20Diamonds%20Rs%202090">ORDER</a></div>
+<div class="card"><b>💎 2180</b><div class="pr">Rs 4250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20FF%202180%20Diamonds%20Rs%204250">ORDER</a></div>
+<div class="card"><b>💎 5600</b><div class="pr">Rs 10500</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20FF%205600%20Diamonds%20Rs%2010500">ORDER</a></div>
+</div></div>
+</div>
+<div id="pubg" class="hidden">
+<button class="back" onclick="showPage('games')">← Games</button>
+<div class="sec"><h3>🪖 PUBG UC</h3><div class="grid2">
+<div class="card"><b>60 UC</b><div class="pr">Rs 250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20PUBG%2060%20UC">ORDER</a></div>
+<div class="card"><b>325 UC</b><div class="pr">Rs 1250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20PUBG%20325%20UC">ORDER</a></div>
+<div class="card"><b>660 UC</b><div class="pr">Rs 2450</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20PUBG%20660%20UC">ORDER</a></div>
+<div class="card"><b>1800 UC</b><div class="pr">Rs 6200</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20PUBG%201800%20UC">ORDER</a></div>
+</div></div>
+</div>
+<div id="cod" class="hidden">
+<button class="back" onclick="showPage('games')">← Games</button>
+<div class="sec"><h3>🎯 COD CP</h3><div class="grid2">
+<div class="card"><b>80 CP</b><div class="pr">Rs 300</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20COD%2080%20CP">ORDER</a></div>
+<div class="card"><b>420 CP</b><div class="pr">Rs 1250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20COD%20420%20CP">ORDER</a></div>
+<div class="card"><b>880 CP</b><div class="pr">Rs 2400</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20COD%20880%20CP">ORDER</a></div>
+<div class="card"><b>2400 CP</b><div class="pr">Rs 6200</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20COD%202400%20CP">ORDER</a></div>
+</div></div>
+</div>
+<div id="other" class="hidden">
+<button class="back" onclick="showPage('games')">← Games</button>
+<div class="sec"><h3>✨ Other Games</h3><p style="color:#ccc;line-height:1.6;text-align:center">Genshin, MLBB, Clash of Clans, Roblox & More</p><br><a class="order" style="text-align:center" href="https://wa.me/94775604732?text=Hi%20KUSH%20FF!%20I%20want%20Other%20Game%20Topup">ASK ON WHATSAPP</a></div>
+</div>
+</div>
+<script>
+function showPage(id){['home','games','ff','pubg','cod','other'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function openWA(msg){window.location.href='https://wa.me/94775604732?text='+encodeURIComponent('Hi KUSH FF! '+msg)}
+</script>
 </body>
 </html>
