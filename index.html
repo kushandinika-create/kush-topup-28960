@@ -6,126 +6,67 @@
 <title>KUSHAN.STORE.LK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0a00;color:#fff;padding-bottom:30px;overflow-x:hidden}
-@keyframes glow{0%,100%{text-shadow:0 0 10px #ffcc00}50%{text-shadow:0 0 25px #ffcc00,0 0 40px #ff7a00}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.header{display:flex;justify-content:space-between;padding:12px 14px;background:#140f00;position:sticky;top:0;z-index:10}
-.logo{font-size:21px;font-weight:900;color:#ffcc00;animation:glow 2s infinite}
-.logo span{color:#fff}
-.hero{text-align:center;padding:16px 14px}
-.hero h1{font-size:36px}
-.hero h1 span{color:#ffcc00}
-.hero p{color:#ccc;font-size:14px;margin-top:8px;line-height:1.5}
-.banner{margin:14px;border-radius:16px;overflow:hidden;position:relative;height:230px;border:2px solid #ffcc00;background:#000}
-.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
-.banner img.active{opacity:1}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.2) 55%,rgba(0,0,0,0.1) 100%);z-index:1}
-.bannerText{position:absolute;left:14px;top:20px;z-index:2}
-.bannerText i{font-family:cursive;color:#fff;font-size:20px;text-shadow:0 2px 8px #000}
-.bannerText h2{color:#2bff88;font-size:20px;line-height:1.1;margin:4px 0;text-shadow:0 2px 8px #000}
-.bannerText h2 b{color:#fff;font-size:32px}
-.bannerText span{background:#000000aa;color:#00ff88;padding:6px 10px;border-radius:20px;font-size:12px}
-.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
-.dot{width:8px;height:8px;border-radius:50%;background:#ffffff88;transition:0.3s}
-.dot.active{background:#ffcc00;width:22px;border-radius:10px}
-.box{margin:14px;background:#171200;border:1px solid #3a2d00;border-radius:16px;padding:16px}
-.box h3{text-align:center;color:#ffcc00;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ffcc00,#ff7a00);color:#000;font-weight:900;padding:14px;border-radius:10px;font-size:14px}
-.btn.full{grid-column:span 2}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}
-.stat{background:#171200;border:1px solid #333;padding:16px;border-radius:14px;text-align:center}
-.stat b{font-size:22px;display:block}
-.stat span{color:#aaa;font-size:12px}
-.game{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
-.game b{font-size:18px;display:block}
-.game span{color:#aaa;font-size:12px}
-.cards{margin:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;text-align:center}
-.card b{font-size:20px;color:#00e5ff}
-.card .price{color:#ffcc00;font-weight:900;font-size:20px;margin:8px 0}
-.order{display:block;background:#25D366;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold}
-.back{background:#333;color:#fff;border:none;padding:10px 16px;border-radius:20px;margin:14px}
-.foot{text-align:center;color:#aaa;font-size:12px;line-height:1.7;margin-top:16px}
-.hidden{display:none}
-.wa{position:fixed;bottom:18px;right:14px;background:#ffcc00;color:#000;padding:10px 16px;border-radius:25px;font-weight:900;text-decoration:none;animation:floatY 2s infinite;box-shadow:0 0 20px #ffcc00}
+body{background:#0a0f0a;color:white}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#111}
+header h1{font-size:20px;color:#7CFC00}
+header h1 span{color:white}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{padding:20px}
+.fade-box{position:relative;width:100%;height:500px;overflow:hidden;border-radius:20px;border:2px solid #7CFC00}
+.fade-box img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 15s infinite}
+.fade-box img:nth-child(1){animation-delay:0s}
+.fade-box img:nth-child(2){animation-delay:3s}
+.fade-box img:nth-child(3){animation-delay:6s}
+.fade-box img:nth-child(4){animation-delay:9s}
+.fade-box img:nth-child(5){animation-delay:12s}
+@keyframes fade{0%{opacity:0}5%{opacity:1}10%{opacity:1}15%{opacity:0}100%{opacity:0}}
+.hero-text{text-align:center;margin-top:20px}
+.hero-text h2{font-size:28px}
+.hero-text h2 span{color:#7CFC00}
+.hero-text p{margin:10px 0;color:#ccc}
+.btn{display:inline-block;background:#7CFC00;color:black;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px}
+.section{padding:20px}
+.card{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:15px;text-align:center}
+.card h3{margin-bottom:5px}
+.card p{color:#7CFC00;font-weight:bold}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
-<div id="home">
-<div class="header"><div class="logo">🔥 KUSHAN <span>.STORE.LK</span></div><div>🔔 ☰</div></div>
-<div class="hero"><h1>KUSHAN <span>STORE</span></h1><p>Free Fire Top-ups, FF Accounts & Panels — Instant Delivery!</p></div>
 
-<div class="banner">
-<img class="active" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80">
-<img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=900&q=80">
-<img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=900&q=80">
-<img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=900&q=80">
-<div class="bannerText"><i>Kushan Store</i><h2>CUSTOMER SUPPORT<br><b>WHATSAPP ONLY</b></h2><br><span>📞 0775604732</span></div>
-<div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<header>
+<h1>KUSHAN.<span>STORE.LK</span></h1>
+<nav>
+<a href="#">Home</a>
+<a href="#">Top Up</a>
+<a href="#">Accounts</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="fade-box">
+<img src="final1.jpg">
+<img src="final2.jpg">
+<img src="final3.jpg">
+<img src="final4.jpg">
+<img src="final5.jpg">
 </div>
 
-<div class="box"><h3>▦ BROWSE OUR SERVICES</h3><div class="grid">
-<button class="btn" onclick="showPage('games')">TOPUP NOW</button>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20to%20buy%20FF%20Account">BUY ACCOUNTS</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20to%20buy%20Panel">BUY PANEL</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20Rank%20Up">RANK UP</a>
-<a class="btn full" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20Show%20Feedbacks">VIEW FEEDBACKS</a>
-</div></div>
-<div class="stats"><div class="stat"><b>2,223</b><span>Total Visits</span></div><div class="stat"><b>99.99</b><span>Success Rate</span></div></div>
-<div class="foot">CUSTOMER SUPPORT<br><b style="color:#fff">WHATSAPP ONLY - 0775604732</b><br>✅ Safe & Trusted • Fast Delivery</div>
-<a class="wa" href="https://wa.me/94775604732">🤖 AI HELP</a>
-</div>
-<div id="games" class="hidden">
-<button class="back" onclick="showPage('home')">← BACK</button>
-<div class="box"><h3>🎮 SELECT YOUR GAME</h3><div class="grid">
-<div class="game" onclick="showPage('ff')"><b>🔥 FREE FIRE</b><span>Diamond Topup</span></div>
-<div class="game" onclick="showPage('pubg')"><b>🪖 PUBG MOBILE</b><span>UC Topup</span></div>
-<div class="game" onclick="showPage('cod')"><b>🎯 COD MOBILE</b><span>CP Topup</span></div>
-<div class="game" onclick="showPage('other')"><b>🎮 OTHER GAMES</b><span>Genshin / MLBB / More</span></div>
-</div></div>
-</div>
-<div id="ff" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>💎 FREE FIRE - DIAMONDS</h3></div>
-<div class="cards">
-<div class="card"><b>💎 100</b><div class="price">Rs 220</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%20100%20Diamonds%20Rs%20220">ORDER</a></div>
-<div class="card"><b>💎 310</b><div class="price">Rs 640</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%20310%20Diamonds%20Rs%20640">ORDER</a></div>
-<div class="card"><b>💎 520</b><div class="price">Rs 1060</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%20520%20Diamonds%20Rs%201060">ORDER</a></div>
-<div class="card"><b>💎 1060</b><div class="price">Rs 2090</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%201060%20Diamonds%20Rs%202090">ORDER</a></div>
-<div class="card"><b>💎 2180</b><div class="price">Rs 4250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%202180%20Diamonds%20Rs%204250">ORDER</a></div>
-<div class="card"><b>💎 5600</b><div class="price">Rs 10500</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%205600%20Diamonds%20Rs%2010500">ORDER</a></div>
+<div class="hero-text">
+<h2>FF <span>TOP UP</span> & ACCOUNTS</h2>
+<p>Fast | Trusted | Best Price in Sri Lanka</p>
+<a class="btn" href="#">SHOP NOW</a>
 </div>
 </div>
-<div id="pubg" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>🪖 PUBG MOBILE - UC</h3></div>
-<div class="cards">
-<div class="card"><b>60 UC</b><div class="price">Rs 250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%2060%20UC">ORDER</a></div>
-<div class="card"><b>325 UC</b><div class="price">Rs 1250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%20325%20UC">ORDER</a></div>
-<div class="card"><b>660 UC</b><div class="price">Rs 2450</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%20660%20UC">ORDER</a></div>
-<div class="card"><b>1800 UC</b><div class="price">Rs 6200</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%201800%20UC">ORDER</a></div>
+
+<div class="section">
+<div class="card"><h3>100 Diamonds</h3><p>Rs. 350</p></div>
+<div class="card"><h3>310 Diamonds</h3><p>Rs. 950</p></div>
+<div class="card"><h3>FF Account - Hip Hop</h3><p>Rs. 4990</p></div>
 </div>
-</div>
-<div id="cod" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>🎯 COD MOBILE - CP</h3></div>
-<div class="cards">
-<div class="card"><b>80 CP</b><div class="price">Rs 300</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%2080%20CP">ORDER</a></div>
-<div class="card"><b>420 CP</b><div class="price">Rs 1250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%20420%20CP">ORDER</a></div>
-<div class="card"><b>880 CP</b><div class="price">Rs 2400</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%20880%20CP">ORDER</a></div>
-<div class="card"><b>2400 CP</b><div class="price">Rs 6200</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%202400%20CP">ORDER</a></div>
-</div>
-</div>
-<div id="other" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>🎮 OTHER GAMES</h3><p style="text-align:center;color:#ccc">Genshin, MLBB, Clash of Clans, Roblox & More</p><br><a class="order" style="text-align:center" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20Other%20Game%20Topup">ASK ON WHATSAPP</a></div>
-</div>
-<script>
-let cur=0;let imgs=document.querySelectorAll('.banner img');let dots=document.querySelectorAll('.dot');
-function nextPhoto(){imgs[cur].classList.remove('active');dots[cur].classList.remove('active');cur=(cur+1)%imgs.length;imgs[cur].classList.add('active');dots[cur].classList.add('active')}
-setInterval(nextPhoto,3000);
-function showPage(id){['home','games','ff','pubg','cod','other'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
-</script>
+
+<footer>© 2026 KUSHAN.STORE.LK - All Rights Reserved</footer>
+
 </body>
 </html>
