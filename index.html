@@ -1,130 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KUSHAN.STORE.LK</title>
+<title>KUSHAN STORE - Top Up & Rank Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0a00;color:#fff;padding-bottom:30px;overflow-x:hidden}
-@keyframes glow{0%,100%{text-shadow:0 0 10px #ffcc00}50%{text-shadow:0 0 25px #ffcc00,0 0 40px #ff7a00}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.header{display:flex;justify-content:space-between;padding:12px 14px;background:#140f00;position:sticky;top:0;z-index:10}
-.logo{font-size:21px;font-weight:900;color:#ffcc00;animation:glow 2s infinite}
-.logo span{color:#fff}
-.hero{text-align:center;padding:16px 14px}
-.hero h1{font-size:36px}
-.hero h1 span{color:#ffcc00}
-.hero p{color:#ccc;font-size:14px;margin-top:8px;line-height:1.5}
-.banner{margin:14px;border-radius:16px;overflow:hidden;position:relative;height:220px;border:2px solid #ffcc00}
-.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
-.banner img.active{opacity:1}
-.bannerText{position:absolute;left:14px;top:20px;z-index:2}
-.bannerText i{font-family:cursive;color:#fff;font-size:20px;text-shadow:0 2px 8px #000}
-.bannerText h2{color:#2bff88;font-size:20px;line-height:1.1;margin:4px 0;text-shadow:0 2px 8px #000}
-.bannerText h2 b{color:#fff;font-size:32px}
-.bannerText span{background:#000000aa;color:#00ff88;padding:6px 10px;border-radius:20px;font-size:12px}
-.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
-.dot{width:8px;height:8px;border-radius:50%;background:#ffffff88;transition:0.3s}
-.dot.active{background:#ffcc00;width:22px;border-radius:10px}
-.box{margin:14px;background:#171200;border:1px solid #3a2d00;border-radius:16px;padding:16px}
-.box h3{text-align:center;color:#ffcc00;margin-bottom:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#070507;color:#fff;overflow-x:hidden}
+canvas#fire{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:520px;margin:auto;padding:14px 14px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:10px 14px;border-radius:999px;backdrop-filter:blur(10px)}
+.topbar b{letter-spacing:1px}.live{font-size:12px;background:#00e676;color:#000;padding:5px 10px;border-radius:999px;font-weight:800}
+.hero{margin:18px 0 10px;text-align:center;background:linear-gradient(160deg,#1a0b00,#2b0a00,#0a0a0a);border:1px solid #ff6a00;border-radius:26px;padding:26px 16px;box-shadow:0 0 50px rgba(255,90,0,.35);overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:220px;height:220px;background:radial-gradient(circle,#ff6a00,transparent 70%);top:-80px;right:-80px;opacity:.6}
+.hero h1{font-family:'Orbitron';font-size:38px;line-height:1;color:#ffcc00;text-shadow:0 0 25px #ff6a00;position:relative}
+.hero h1 span{color:#fff;font-size:20px;display:block;letter-spacing:4px;margin-top:4px}
+.hero p{margin:12px 0;color:#ddd;font-size:14px;position:relative}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+.badges i{font-style:normal;font-size:12px;background:#111;border:1px solid #333;padding:6px 10px;border-radius:999px}
+.btn{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:16px;font-weight:900;margin:10px 0;font-size:16px}
+.btn-green{background:linear-gradient(90deg,#00e676,#00c853);color:#000;box-shadow:0 10px 25px rgba(0,230,118,.35)}
+.btn-orange{background:linear-gradient(90deg,#ff6a00,#ffc400);color:#000;box-shadow:0 10px 25px rgba(255,106,0,.4)}
+.btn-dark{background:#151515;color:#fff;border:1px solid #333}
+.section{margin:18px 0}
+.sec-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sec-title h2{font-family:'Orbitron';font-size:18px;color:#ffcc00}
+.sec-title small{color:#aaa;font-size:12px}
+.card{background:linear-gradient(180deg,#171117,#0f0f0f);border:1px solid #2a2a2a;border-radius:22px;padding:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ffcc00,#ff7a00);color:#000;font-weight:900;padding:14px;border-radius:10px;font-size:14px}
-.btn.full{grid-column:span 2}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}
-.stat{background:#171200;border:1px solid #333;padding:16px;border-radius:14px;text-align:center}
-.stat b{font-size:22px;display:block}
-.stat span{color:#aaa;font-size:12px}
-.game{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
-.game b{font-size:18px;display:block}
-.game span{color:#aaa;font-size:12px}
-.cards{margin:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;text-align:center}
-.card b{font-size:20px;color:#00e5ff}
-.card .price{color:#ffcc00;font-weight:900;font-size:20px;margin:8px 0}
-.order{display:block;background:#25D366;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold}
-.back{background:#333;color:#fff;border:none;padding:10px 16px;border-radius:20px;margin:14px}
-.foot{text-align:center;color:#aaa;font-size:12px;line-height:1.7;margin-top:16px}
-.hidden{display:none}
-.wa{position:fixed;bottom:18px;right:14px;background:#ffcc00;color:#000;padding:10px 16px;border-radius:25px;font-weight:900;text-decoration:none;animation:floatY 2s infinite;box-shadow:0 0 20px #ffcc00}
+.item{background:#1e1e1e;border:1px solid #333;border-radius:16px;padding:13px;text-align:center;position:relative;overflow:hidden}
+.item.hot{border-color:#ff6a00}
+.item.hot:before{content:"HOT";position:absolute;top:8px;right:-22px;background:#ff3d00;color:#fff;font-size:10px;font-weight:900;padding:3px 24px;transform:rotate(35deg)}
+.item .dia{font-size:22px}.item b{font-size:14px;display:block;margin:4px 0}
+.item .price{color:#ffcc00;font-weight:900;font-size:17px;margin:4px 0}
+.item .old{color:#888;font-size:12px;text-decoration:line-through}
+.mini{display:block;background:#25D366;color:#fff;text-decoration:none;padding:10px;border-radius:11px;font-weight:800;font-size:14px}
+.mini2{background:#ff6a00}
+.rankrow{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;border:1px solid #2d2d2d;border-radius:15px;padding:12px;margin-bottom:9px}
+.rankrow b{font-size:15px}.rankrow span{font-size:12px;color:#aaa;display:block}
+.rankrow strong{color:#ffcc00;font-size:15px}
+.rankrow .tag{font-size:11px;background:#2a1a00;color:#ffcc00;padding:4px 8px;border-radius:999px}
+.pill{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+.pill span{white-space:nowrap;background:#1c1c1c;border:1px solid #333;padding:8px 12px;border-radius:999px;font-size:12px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.steps div{background:#161616;border-radius:14px;padding:12px 6px;font-size:12px}
+.steps big{font-size:20px;display:block}
+.feedback{background:#111;border-left:4px solid #00e676;border-radius:14px;padding:12px;margin-bottom:8px;font-size:13px}
+.feedback b{color:#00e676}
+footer{text-align:center;color:#777;font-size:12px;margin-top:18px;line-height:1.7}
+.float{position:fixed;right:14px;bottom:14px;z-index:10;background:#25D366;color:#fff;text-decoration:none;padding:13px 16px;border-radius:999px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
-<div id="home">
-<div class="header"><div class="logo">🔥 KUSHAN <span>.STORE.LK</span></div><div>🔔 ☰</div></div>
-<div class="hero"><h1>KUSHAN <span>STORE</span></h1><p>Free Fire Top-ups, FF Accounts & Panels — Instant Delivery!</p></div>
+<canvas id="fire"></canvas>
+<div class="wrap">
+<div class="topbar"><b>🔥 KUSHAN STORE</b><span class="live">● ONLINE</span></div>
 
-<div class="banner">
-<img class="active" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80">
-<img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=800&q=80">
-<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80">
-<img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&q=80">
-<div class="bannerText"><i>Kushan Store</i><h2>CUSTOMER SUPPORT<br><b>WHATSAPP ONLY</b></h2><br><span>📞 0775604732</span></div>
-<div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="hero">
+<h1>KUSHAN<span>STORE</span></h1>
+<p>Free Fire Top Up & Rank Up - Fastest Delivery in Sri Lanka</p>
+<div class="badges"><i>⚡ 5-10 Min Delivery</i><i>✅ 100% Trusted</i><i>💎 Best Price</i></div>
 </div>
 
-<div class="box"><h3>▦ BROWSE OUR SERVICES</h3><div class="grid">
-<button class="btn" onclick="showPage('games')">TOPUP NOW</button>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20to%20buy%20FF%20Account">BUY ACCOUNTS</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20to%20buy%20Panel">BUY PANEL</a>
-<a class="btn" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20Rank%20Up">RANK UP</a>
-<a class="btn full" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20Show%20Feedbacks">VIEW FEEDBACKS</a>
-</div></div>
-<div class="stats"><div class="stat"><b>2,223</b><span>Total Visits</span></div><div class="stat"><b>99.99</b><span>Success Rate</span></div></div>
-<div class="foot">CUSTOMER SUPPORT<br><b style="color:#fff">WHATSAPP ONLY - 0775604732</b><br>✅ Safe & Trusted • Fast Delivery</div>
-<a class="wa" href="https://wa.me/94775604732">🤖 AI HELP</a>
+<a class="btn btn-green" href="https://wa.me/94775604732?text=Hi%20Kushan%20Store%20Order%20Karanna%20Ona">💬 WHATSAPP ORDER - 077 560 4732</a>
+<a class="btn btn-orange" href="#topup">💎 TOP UP NOW - PRICE BALANNA ↓</a>
+
+<div class="section" id="topup">
+<div class="sec-title"><h2>💎 TOP UP SERVICE</h2><small>Player ID Only</small></div>
+<div class="card"><div class="grid">
+<div class="item"><div class="dia">💎</div><b>100 Diamonds</b><div class="price">Rs. 330</div><a class="mini" href="https://wa.me/94775604732?text=100%20Diamonds%20Order%20Karanna%20Ona">Buy Now</a></div>
+<div class="item"><div class="dia">💎</div><b>310 Diamonds</b><div class="price">Rs. 960</div><a class="mini" href="https://wa.me/94775604732?text=310%20Diamonds%20Order">Buy Now</a></div>
+<div class="item hot"><div class="dia">💎</div><b>520 Diamonds</b><div class="price">Rs. 1,560</div><div class="old">Rs. 1,650</div><a class="mini" href="https://wa.me/94775604732?text=520%20Diamonds%20Order">Buy Now</a></div>
+<div class="item"><div class="dia">💎</div><b>1060 Diamonds</b><div class="price">Rs. 3,080</div><a class="mini" href="https://wa.me/94775604732?text=1060%20Diamonds%20Order">Buy Now</a></div>
+<div class="item hot"><div class="dia">💎</div><b>2180 Diamonds</b><div class="price">Rs. 6,150</div><div class="old">Rs. 6,400</div><a class="mini" href="https://wa.me/94775604732?text=2180%20Diamonds%20Order">Buy Now</a></div>
+<div class="item"><div class="dia">💎</div><b>5600 Diamonds</b><div class="price">Rs. 15,300</div><a class="mini" href="https://wa.me/94775604732?text=5600%20Diamonds%20Order">Buy Now</a></div>
 </div>
-<div id="games" class="hidden">
-<button class="back" onclick="showPage('home')">← BACK</button>
-<div class="box"><h3>🎮 SELECT YOUR GAME</h3><div class="grid">
-<div class="game" onclick="showPage('ff')"><b>🔥 FREE FIRE</b><span>Diamond Topup</span></div>
-<div class="game" onclick="showPage('pubg')"><b>🪖 PUBG MOBILE</b><span>UC Topup</span></div>
-<div class="game" onclick="showPage('cod')"><b>🎯 COD MOBILE</b><span>CP Topup</span></div>
-<div class="game" onclick="showPage('other')"><b>🎮 OTHER GAMES</b><span>Genshin / MLBB / More</span></div>
-</div></div>
+<p style="font-size:12px;color:#aaa;margin-top:10px">✅ UID eka witharai one • Password one na • Payment: Bank / KOKO / eZ Cash</p></div>
 </div>
-<div id="ff" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>💎 FREE FIRE - DIAMONDS</h3></div>
-<div class="cards">
-<div class="card"><b>💎 100</b><div class="price">Rs 220</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%20100%20Diamonds%20Rs%20220">ORDER</a></div>
-<div class="card"><b>💎 310</b><div class="price">Rs 640</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%20310%20Diamonds%20Rs%20640">ORDER</a></div>
-<div class="card"><b>💎 520</b><div class="price">Rs 1060</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%20520%20Diamonds%20Rs%201060">ORDER</a></div>
-<div class="card"><b>💎 1060</b><div class="price">Rs 2090</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%201060%20Diamonds%20Rs%202090">ORDER</a></div>
-<div class="card"><b>💎 2180</b><div class="price">Rs 4250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%202180%20Diamonds%20Rs%204250">ORDER</a></div>
-<div class="card"><b>💎 5600</b><div class="price">Rs 10500</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20FF%205600%20Diamonds%20Rs%2010500">ORDER</a></div>
-</div>
-</div>
-<div id="pubg" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>🪖 PUBG MOBILE - UC</h3></div>
-<div class="cards">
-<div class="card"><b>60 UC</b><div class="price">Rs 250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%2060%20UC">ORDER</a></div>
-<div class="card"><b>325 UC</b><div class="price">Rs 1250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%20325%20UC">ORDER</a></div>
-<div class="card"><b>660 UC</b><div class="price">Rs 2450</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%20660%20UC">ORDER</a></div>
-<div class="card"><b>1800 UC</b><div class="price">Rs 6200</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20PUBG%201800%20UC">ORDER</a></div>
+
+<div class="section" id="rank">
+<div class="sec-title"><h2>🏆 RANK UP SERVICE</h2><small>Pro Players</small></div>
+<div class="card">
+<div class="pill"><span>🥉 Bronze</span><span>🥈 Silver</span><span>🥇 Gold</span><span>💠 Platinum</span><span>💎 Diamond</span><span>🔥 Heroic</span><span>👑 Master</span><span>🏆 Grandmaster</span></div>
+<br>
+<div class="rankrow"><div><b>🥉 Bronze → 🥈 Silver</b><span>2 Days • Safe Play</span></div><div style="text-align:right"><strong>Rs. 500</strong><br><a href="https://wa.me/94775604732?text=Bronze%20to%20Silver%20Rank%20Up" style="color:#25D366;font-size:12px">Order →</a></div></div>
+<div class="rankrow"><div><b>🥈 Silver → 🥇 Gold</b><span>2-3 Days</span></div><div style="text-align:right"><strong>Rs. 800</strong><br><a href="https://wa.me/94775604732?text=Silver%20to%20Gold%20Rank%20Up" style="color:#25D366;font-size:12px">Order →</a></div></div>
+<div class="rankrow"><div><b>🥇 Gold → 💠 Platinum</b><span>3 Days</span></div><div style="text-align:right"><strong>Rs. 1,200</strong><br><a href="https://wa.me/94775604732?text=Gold%20to%20Platinum%20Rank%20Up" style="color:#25D366;font-size:12px">Order →</a></div></div>
+<div class="rankrow"><div><b>💠 Platinum → 💎 Diamond</b><span>3-4 Days</span></div><div style="text-align:right"><strong>Rs. 1,800</strong><br><a href="https://wa.me/94775604732?text=Platinum%20to%20Diamond%20Rank%20Up" style="color:#25D366;font-size:12px">Order →</a></div></div>
+<div class="rankrow"><div><b>💎 Diamond → 🔥 Heroic</b><span>4-5 Days • High Demand</span></div><div style="text-align:right"><strong>Rs. 2,500</strong><br><span class="tag">POPULAR</span></div></div>
+<div class="rankrow"><div><b>🔥 Heroic → 👑 Master</b><span>Pro Squad • Inbox Price</span></div><div style="text-align:right"><strong>Rs. 3,500+</strong></div></div>
+<div class="rankrow"><div><b>👑 Master → 🏆 Grandmaster</b><span>Top 100 Push • Inbox</span></div><div style="text-align:right"><strong>Inbox</strong></div></div>
+<a class="btn btn-orange" href="https://wa.me/94775604732?text=Rank%20Up%20Order%20Karanna%20Ona">🏆 RANK UP ORDER KARAPAN</a>
 </div>
 </div>
-<div id="cod" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>🎯 COD MOBILE - CP</h3></div>
-<div class="cards">
-<div class="card"><b>80 CP</b><div class="price">Rs 300</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%2080%20CP">ORDER</a></div>
-<div class="card"><b>420 CP</b><div class="price">Rs 1250</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%20420%20CP">ORDER</a></div>
-<div class="card"><b>880 CP</b><div class="price">Rs 2400</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%20880%20CP">ORDER</a></div>
-<div class="card"><b>2400 CP</b><div class="price">Rs 6200</div><a class="order" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20COD%202400%20CP">ORDER</a></div>
+
+<div class="section">
+<div class="sec-title"><h2>⚡ KOHOMADA ORDER KARNE?</h2></div>
+<div class="steps"><div><big>1️⃣</big>Pack eka thoranna</div><div><big>💬</big>WhatsApp msg ekak danna</div><div><big>💎</big>5-10 minin Diamonds</div></div>
 </div>
+
+<div class="section">
+<div class="sec-title"><h2>⭐ FEEDBACKS</h2></div>
+<div class="feedback"><b>★★★★★ Nethmi</b><br>5 minin Diamonds awa, super fast!</div>
+<div class="feedback"><b>★★★★★ Kavindu</b><br>Rank Up eka hodatama kala, Heroic giya.</div>
+<div class="feedback"><b>★★★★★ Sachin</b><br>Trusted 100%, 3 parak gaththa.</div>
 </div>
-<div id="other" class="hidden">
-<button class="back" onclick="showPage('games')">← BACK TO GAMES</button>
-<div class="box"><h3>🎮 OTHER GAMES</h3><p style="text-align:center;color:#ccc">Genshin, MLBB, Clash of Clans, Roblox & More</p><br><a class="order" style="text-align:center" href="https://wa.me/94775604732?text=Hi%20KUSHAN.STORE.LK!%20I%20want%20Other%20Game%20Topup">ASK ON WHATSAPP</a></div>
+
+<a class="btn btn-dark" href="https://wa.me/94775604732">📦 Buy Accounts</a>
+<a class="btn btn-dark" href="https://wa.me/94775604732">🛡️ Buy Panel - Inbox</a>
+
+<footer>KUSHAN STORE © 2026<br>WhatsApp: 077 560 4732<br>Fast • Trusted • Best Price</footer>
 </div>
+<a class="float" href="https://wa.me/94775604732">💬 Order</a>
 <script>
-let cur=0;let imgs=document.querySelectorAll('.banner img');let dots=document.querySelectorAll('.dot');
-function nextPhoto(){imgs[cur].classList.remove('active');dots[cur].classList.remove('active');cur=(cur+1)%imgs.length;imgs[cur].classList.add('active');dots[cur].classList.add('active')}
-setInterval(nextPhoto,3000);
-function showPage(id){['home','games','ff','pubg','cod','other'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+const c=document.getElementById('fire'),x=c.getContext('2d');let W,H,parts=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+setInterval(()=>{if(parts.length<90)parts.push({x:Math.random()*W,y:H+12,r:Math.random()*3.5+1,v:Math.random()*2.2+0.8,o:1,drift:Math.random()*1.5-0.75,col:Math.random()>0.45?'255,106,0':Math.random()>0.5?'255,204,0':'255,60,0'})},25);
+(function loop(){x.clearRect(0,0,W,H);parts.forEach((p,i)=>{p.y-=p.v;p.x+=p.drift+Math.sin(p.y/25)*0.6;p.o-=0.006;p.r*=0.995;if(p.o<=0||p.y<-20)parts.splice(i,1);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(${p.col},${p.o})`;x.shadowBlur=18;x.shadowColor='orange';x.fill()});requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
