@@ -8,7 +8,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:'Inter',sans-serif;background:#0a0000;color:#fff;overflow-x:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-canvas#fire{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+canvas#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{position:relative;z-index:2;max-width:520px;margin:auto;padding:14px 14px 90px}
 .topbar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,30,0,.15);border:1px solid #ff2d00;padding:10px 14px;border-radius:999px}
 .live{font-size:12px;background:#ff2d00;color:#fff;padding:5px 10px;border-radius:999px;font-weight:900;animation:blink 1.2s infinite}
@@ -54,7 +54,7 @@ iframe[src*="netlify"],a[href*="netlify.com"],[class*="netlify-badge"],[id*="net
 </style>
 </head>
 <body oncontextmenu="return false">
-<canvas id="fire"></canvas>
+<canvas id="stars"></canvas>
 <div class="wrap">
 <div class="topbar"><b>🔥 KUSHAN STORE</b><span class="live">● ONLINE</span></div>
 <div id="home" class="page active">
@@ -138,10 +138,10 @@ document.addEventListener('copy',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='c'||e.key==='u'||e.key==='s'))e.preventDefault();if(e.key==='F12')e.preventDefault()});
 setInterval(()=>{document.querySelectorAll('a,div,iframe,span').forEach(e=>{if(e.textContent.trim()==='Powered by Netlify'||e.textContent.includes('Powered by Netlify')){e.style.display='none';e.remove()}})},500);
-const c=document.getElementById('fire'),x=c.getContext('2d');let W,H,parts=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-setInterval(()=>{if(parts.length<180)parts.push({x:Math.random()*W,y:H+12,r:Math.random()*3+1,v:Math.random()*10+7,o:1,drift:Math.random()*2-1,col:Math.random()>0.4?'255,45,0':Math.random()>0.5?'255,204,0':'255,106,0'})},10);
-(function loop(){x.clearRect(0,0,W,H);parts.forEach((p,i)=>{p.y-=p.v;p.x+=p.drift+Math.sin(p.y/25)*0.7;p.o-=0.008;p.r*=0.995;if(p.o<=0||p.y<-20)parts.splice(i,1);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(${p.col},${p.o})`;x.shadowBlur=20;x.shadowColor='#ff2d00';x.fill()});requestAnimationFrame(loop)})();
+const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,stars=[],shoots=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(let i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.5,tw:Math.random()*Math.PI*2,sp:Math.random()*0.05+0.02})}rs();addEventListener('resize',rs);
+setInterval(()=>{if(Math.random()<0.02)shoots.push({x:Math.random()*W*0.8,y:Math.random()*H*0.3,vx:8,vy:3,life:1})},200);
+(function loop(){x.clearRect(0,0,W,H);stars.forEach(s=>{s.tw+=s.sp;let o=0.4+Math.abs(Math.sin(s.tw))*0.6;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fillStyle=`rgba(255,255,255,${o})`;x.shadowBlur=8;x.shadowColor='#fff';x.fill();if(Math.random()<0.01){x.fillStyle=`rgba(255,204,0,${o})`;x.beginPath();x.arc(s.x,s.y,s.r*0.6,0,7);x.fill()}});shoots.forEach((s,i)=>{s.x+=s.vx;s.y+=s.vy;s.life-=0.02;let g=x.createLinearGradient(s.x,s.y,s.x-s.vx*10,s.y-s.vy*10);g.addColorStop(0,`rgba(255,255,255,${s.life})`);g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*10,s.y-s.vy*10);x.stroke();if(s.life<=0)shoots.splice(i,1)});requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
