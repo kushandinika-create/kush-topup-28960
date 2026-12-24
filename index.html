@@ -39,14 +39,10 @@ canvas#fire{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-even
 .card{background:linear-gradient(180deg,#1d0000,#0f0000);border:1px solid #ff2d00;border-radius:22px;padding:14px}
 .item{background:linear-gradient(180deg,#2a0000,#150000);border:1px solid #ff6a00;border-radius:16px;padding:12px;text-align:center}
 .item b{font-size:14px;display:block}.price{color:#ffcc00;font-weight:900;margin:6px 0;font-size:16px;text-shadow:0 0 10px #ff6a00}
-
-/* NEW BUY BUTTON - FF STYLE MATCH */
 .mini{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(90deg,#ff2d00,#ff6a00,#ffcc00);background-size:200% auto;color:#fff;text-decoration:none;padding:11px 10px;border-radius:12px;font-weight:900;font-size:14px;letter-spacing:.5px;text-shadow:0 1px 3px rgba(0,0,0,.6);border:1px solid #ffcc00;box-shadow:0 4px 15px rgba(255,45,0,.55),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden;transition:.2s;animation:buyGlow 2s infinite}
 @keyframes buyGlow{0%,100%{box-shadow:0 4px 15px rgba(255,45,0,.55)}50%{box-shadow:0 4px 22px rgba(255,204,0,.8)}}
 .mini:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:shine 2.2s infinite}
-.mini:active{transform:scale(.94);background-position:right center}
-.mini .cart{font-size:16px}
-
+.mini:active{transform:scale(.94)}
 .game-btn{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#2b0000,#150000);border:2px solid #ff2d00;border-radius:18px;padding:15px;margin-bottom:10px;cursor:pointer;color:#fff;width:100%;font-family:'Inter';text-align:left}
 .game-btn b{font-size:16px}.game-btn span{font-size:12px;color:#ffb9a0}
 .rankrow{display:flex;justify-content:space-between;align-items:center;background:#1d0000;border:1px solid #ff2d00;border-radius:14px;padding:12px;margin-bottom:8px}.rankrow strong{color:#ffcc00}
@@ -54,6 +50,8 @@ footer{text-align:center;color:#ff9a7a;font-size:12px;margin-top:18px;line-heigh
 .float{position:fixed;right:14px;bottom:14px;z-index:10;background:linear-gradient(90deg,#25D366,#00e676);color:#fff;text-decoration:none;padding:13px 18px;border-radius:999px;font-weight:900;box-shadow:0 0 20px #25D366}
 h2{font-family:'Orbitron';font-size:20px;color:#ffcc00;margin:6px 0 12px;text-shadow:0 0 15px #ff2d00}
 .badge{display:inline-block;background:#ffcc00;color:#000;font-size:11px;padding:4px 8px;border-radius:999px;font-weight:900}
+/* HIDE NETLIFY BADGE */
+iframe[src*="netlify"],a[href*="netlify.com"],[class*="netlify-badge"],[id*="netlify-badge"]{display:none!important;visibility:hidden!important}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -84,31 +82,31 @@ h2{font-family:'Orbitron';font-size:20px;color:#ffcc00;margin:6px 0 12px;text-sh
 <div id="ffPage" class="page">
 <button class="btn btn-back" onclick="openPage('topupPage')">← Back to Top Up</button>
 <h2>🔥 Free Fire Top Up</h2><div class="card"><div class="grid">
-<div class="item"><b>100 Diamonds</b><div class="price">Rs. 330</div><a class="mini" href="https://wa.me/94775604732?text=FF%20100%20Diamonds"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>310 Diamonds</b><div class="price">Rs. 960</div><a class="mini" href="https://wa.me/94775604732?text=FF%20310%20Diamonds"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>520 Diamonds</b><div class="price">Rs. 1,560</div><a class="mini" href="https://wa.me/94775604732?text=FF%20520%20Diamonds"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>1060 Diamonds</b><div class="price">Rs. 3,080</div><a class="mini" href="https://wa.me/94775604732?text=FF%201060%20Diamonds"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>2180 Diamonds</b><div class="price">Rs. 6,150</div><a class="mini" href="https://wa.me/94775604732?text=FF%202180%20Diamonds"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>5600 Diamonds</b><div class="price">Rs. 15,300</div><a class="mini" href="https://wa.me/94775604732?text=FF%205600%20Diamonds"><span class="cart">🛒</span> BUY NOW</a></div>
+<div class="item"><b>100 Diamonds</b><div class="price">Rs. 330</div><a class="mini" href="https://wa.me/94775604732?text=FF%20100%20Diamonds">🛒 BUY NOW</a></div>
+<div class="item"><b>310 Diamonds</b><div class="price">Rs. 960</div><a class="mini" href="https://wa.me/94775604732?text=FF%20310%20Diamonds">🛒 BUY NOW</a></div>
+<div class="item"><b>520 Diamonds</b><div class="price">Rs. 1,560</div><a class="mini" href="https://wa.me/94775604732?text=FF%20520%20Diamonds">🛒 BUY NOW</a></div>
+<div class="item"><b>1060 Diamonds</b><div class="price">Rs. 3,080</div><a class="mini" href="https://wa.me/94775604732?text=FF%201060%20Diamonds">🛒 BUY NOW</a></div>
+<div class="item"><b>2180 Diamonds</b><div class="price">Rs. 6,150</div><a class="mini" href="https://wa.me/94775604732?text=FF%202180%20Diamonds">🛒 BUY NOW</a></div>
+<div class="item"><b>5600 Diamonds</b><div class="price">Rs. 15,300</div><a class="mini" href="https://wa.me/94775604732?text=FF%205600%20Diamonds">🛒 BUY NOW</a></div>
 </div><p style="font-size:12px;color:#ffb9a0;margin-top:10px">✅ UID witharai one • 5-10 min delivery</p></div>
 </div>
 
 <div id="codPage" class="page">
 <button class="btn btn-back" onclick="openPage('topupPage')">← Back to Top Up</button>
 <h2>🎯 COD Mobile Top Up</h2><div class="card"><div class="grid">
-<div class="item"><b>80 CP</b><div class="price">Rs. 350</div><a class="mini" href="https://wa.me/94775604732?text=COD%2080%20CP"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>420 CP</b><div class="price">Rs. 1,550</div><a class="mini" href="https://wa.me/94775604732?text=COD%20420%20CP"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>880 CP</b><div class="price">Rs. 3,050</div><a class="mini" href="https://wa.me/94775604732?text=COD%20880%20CP"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>2400 CP</b><div class="price">Rs. 8,200</div><a class="mini" href="https://wa.me/94775604732?text=COD%202400%20CP"><span class="cart">🛒</span> BUY NOW</a></div>
+<div class="item"><b>80 CP</b><div class="price">Rs. 350</div><a class="mini" href="https://wa.me/94775604732?text=COD%2080%20CP">🛒 BUY NOW</a></div>
+<div class="item"><b>420 CP</b><div class="price">Rs. 1,550</div><a class="mini" href="https://wa.me/94775604732?text=COD%20420%20CP">🛒 BUY NOW</a></div>
+<div class="item"><b>880 CP</b><div class="price">Rs. 3,050</div><a class="mini" href="https://wa.me/94775604732?text=COD%20880%20CP">🛒 BUY NOW</a></div>
+<div class="item"><b>2400 CP</b><div class="price">Rs. 8,200</div><a class="mini" href="https://wa.me/94775604732?text=COD%202400%20CP">🛒 BUY NOW</a></div>
 </div></div></div>
 
 <div id="pubgPage" class="page">
 <button class="btn btn-back" onclick="openPage('topupPage')">← Back to Top Up</button>
 <h2>🔫 PUBG Mobile Top Up</h2><div class="card"><div class="grid">
-<div class="item"><b>60 UC</b><div class="price">Rs. 350</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%2060%20UC"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>325 UC</b><div class="price">Rs. 1,550</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%20325%20UC"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>660 UC</b><div class="price">Rs. 3,050</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%20660%20UC"><span class="cart">🛒</span> BUY NOW</a></div>
-<div class="item"><b>1800 UC</b><div class="price">Rs. 8,100</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%201800%20UC"><span class="cart">🛒</span> BUY NOW</a></div>
+<div class="item"><b>60 UC</b><div class="price">Rs. 350</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%2060%20UC">🛒 BUY NOW</a></div>
+<div class="item"><b>325 UC</b><div class="price">Rs. 1,550</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%20325%20UC">🛒 BUY NOW</a></div>
+<div class="item"><b>660 UC</b><div class="price">Rs. 3,050</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%20660%20UC">🛒 BUY NOW</a></div>
+<div class="item"><b>1800 UC</b><div class="price">Rs. 8,100</div><a class="mini" href="https://wa.me/94775604732?text=PUBG%201800%20UC">🛒 BUY NOW</a></div>
 </div></div></div>
 
 <div id="otherPage" class="page">
@@ -151,6 +149,7 @@ function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 document.addEventListener('copy',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='c'||e.key==='u'||e.key==='s'))e.preventDefault();if(e.key==='F12')e.preventDefault()});
+setInterval(()=>{document.querySelectorAll('a,div,iframe,span').forEach(e=>{if(e.textContent.trim()==='Powered by Netlify'||e.textContent.includes('Powered by Netlify')){e.style.display='none';e.remove()}})},500);
 const c=document.getElementById('fire'),x=c.getContext('2d');let W,H,parts=[];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
 setInterval(()=>{if(parts.length<110)parts.push({x:Math.random()*W,y:H+12,r:Math.random()*4+1,v:Math.random()*2.5+0.8,o:1,drift:Math.random()*1.6-0.8,col:Math.random()>0.4?'255,45,0':Math.random()>0.5?'255,204,0':'255,106,0'})},20);
